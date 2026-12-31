@@ -1,24 +1,23 @@
 [package]
-name = "ytdownloader_core"
-version = "1.0.4"
+name = "aether-vpn"
+version = "1.0.0"
 edition = "2021"
 
 [lib]
-name = "ytdownloader_core"
-crate-type = ["cdylib", "staticlib"]
+name = "aether_vpn"
+crate-type = ["cdylib"]
 
 [dependencies]
+# WireGuard murni Rust (punya Cloudflare). default-features=false
+# agar tidak menarik mode "device" yang hanya untuk Linux desktop.
+boringtun = { version = "0.6", default-features = false }
 jni = "0.21"
-tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
-# reqwest 0.12 + rustls-tls = TLS pure Rust (ring), tanpa OpenSSL.
-# JANGAN naik ke reqwest 0.13: default crypto provider-nya berubah.
-reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "stream"] }
-serde = { version = "1", features = ["derive"] }
-serde_json = "1"
+libc = "0.2"
+base64 = "0.22"
 
 [profile.release]
 opt-level = 3
 lto = true
 codegen-units = 1
 strip = true
-panic = "unwind"
+panic = "abort"
